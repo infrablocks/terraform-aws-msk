@@ -1,7 +1,7 @@
 Terraform AWS MSK
 =================
 
-[![CircleCI](https://circleci.com/gh/infrablocks/terraform-aws-msk.svg?style=svg)](https://circleci.com/gh/infrablocks/terraform-aws-msk)
+[![Main](https://github.com/infrablocks/terraform-aws-msk/actions/workflows/main.yaml/badge.svg)](https://github.com/infrablocks/terraform-aws-msk/actions/workflows/main.yaml)
 
 A Terraform module for building an MSK cluster in AWS.
 
@@ -114,7 +114,7 @@ Development
 In order for the build to run correctly, a few tools will need to be installed
 on your development machine:
 
-* Ruby (3.1.1)
+* Ruby (3.3.11)
 * Bundler
 * git
 * git-crypt
@@ -141,9 +141,9 @@ brew install ruby-build
 echo 'eval "$(rbenv init - bash)"' >> ~/.bash_profile
 echo 'eval "$(rbenv init - zsh)"' >> ~/.zshrc
 eval "$(rbenv init -)"
-rbenv install 3.1.1
+rbenv install 3.3.11
 rbenv rehash
-rbenv local 3.1.1
+rbenv local 3.3.11
 gem install bundler
 
 # git, git-crypt, gnupg
@@ -243,16 +243,16 @@ To decrypt the resulting key:
 openssl rsa -in key.pem -out ssl.key
 ```
 
-#### Managing CircleCI keys
+#### Managing CI keys
 
-To encrypt a GPG key for use by CircleCI:
+To encrypt a GPG key for use by CI:
 
 ```bash
 openssl aes-256-cbc \
   -e \
   -md sha1 \
   -in ./config/secrets/ci/gpg.private \
-  -out ./.circleci/gpg.private.enc \
+  -out ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 
@@ -262,7 +262,7 @@ To check decryption is working correctly:
 openssl aes-256-cbc \
   -d \
   -md sha1 \
-  -in ./.circleci/gpg.private.enc \
+  -in ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 
