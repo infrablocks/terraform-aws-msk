@@ -33,7 +33,7 @@ describe 'full' do
 
     it 'has the correct kafka version' do
       expect(msk_cluster.current_broker_software_info.kafka_version)
-        .to(eq('2.7.0'))
+        .to(eq('3.9.x'))
     end
 
     it 'outputs the cluster id' do

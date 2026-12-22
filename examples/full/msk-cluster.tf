@@ -5,6 +5,7 @@ module "msk_cluster" {
   deployment_identifier = var.deployment_identifier
 
   cluster_name = "test-cluster"
+  kafka_version = "3.9.x"
 
   vpc_id = module.base_network.vpc_id
   client_subnets = module.base_network.private_subnet_ids
