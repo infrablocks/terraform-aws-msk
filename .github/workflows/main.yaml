@@ -30,7 +30,7 @@ jobs:
   test:
     needs: [check]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     # Shared with pr.yaml's test job: one AWS apply at a time across the
     # repo. Never cancelled, as a cancelled apply leaks resources
     concurrency:
